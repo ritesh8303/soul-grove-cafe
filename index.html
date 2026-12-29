@@ -62,8 +62,8 @@ h1{font-size:clamp(66px,9.8vw,156px);line-height:.84;letter-spacing:-.02em}
 @keyframes wind{from{transform:skewX(-1.6deg)}to{transform:skewX(2.2deg)}}
 @keyframes hang{from{transform:rotate(-.7deg)}to{transform:rotate(1deg)}}
 .drift{position:absolute;inset:0;pointer-events:none}.menu>:not(.drift),.visit>:not(.drift){position:relative}
-.rest *,.still *{animation-play-state:paused!important}
-#pause{font:inherit;color:inherit;background:none;border:0;padding:0 0 1px;text-decoration:underline;cursor:pointer;min-height:44px}footer a{min-height:44px;display:flex;align-items:center}footer span{align-self:center}
+.rest *{animation-play-state:paused!important}
+footer a{min-height:44px;display:flex;align-items:center}footer span{align-self:center}
 .txt{pointer-events:none}.txt section>*{pointer-events:auto}#owlbtn{pointer-events:auto;cursor:pointer}
 /* facts */
 .facts{position:relative;z-index:3;background:var(--gold);padding:clamp(28px,3.4vw,48px) var(--gut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
@@ -108,8 +108,6 @@ footer{padding-bottom:96px}}
 @media(max-width:560px){.cat ul{columns:1}}
 @media(max-width:480px){.txt .btn{padding-inline:20px}.txt .alt{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-/* no motion until .move is set: at once for most people, by the button for those whose device asks for less motion */
-:root:not(.move) *{animation:none!important}:root:not(.move) .air{display:none}.move #wake{display:none}#wake{font:inherit;font-weight:600;cursor:pointer;border:0;background:var(--gold);color:var(--ink)}
 </style></head><body>
 <div class="bar"><header><nav aria-label="Main"><a href="#garden">The garden</a><a href="#evening">Evenings</a></nav><a class="sc" href="#home"><svg viewBox="0 0 470 460" aria-hidden="true"><use href="#owl"/></svg>Soul Grove</a><nav aria-label="Menu and visit"><a href="#menu">Menu</a><a href="#visit">Visit</a></nav></header></div>
 <main><div class="day" id="home">
@@ -134,7 +132,7 @@ footer{padding-bottom:96px}}
 <div class="layer"><svg id="can" class="wind" preserveAspectRatio="none" viewBox="0 0 1600 900" aria-hidden="true"><g id="canp"><g id="canopy"></g></g></svg></div>
 <div class="layer"><div class="air" id="near"></div></div>
 <div class="txt">
-<section><h1 class="sc">Soul<br>Grove</h1><p>A garden cafe in Ravet. Come for coffee in the morning, and again when the lights come on.</p><div class="go"><a class="btn" href="#menu">See the menu</a><a class="btn alt" href="https://maps.app.goo.gl/mAvRkYqPvBm2Vtxe8">Get directions</a><button class="btn" id="wake" type="button">Start the birds</button></div></section>
+<section><h1 class="sc">Soul<br>Grove</h1><p>A garden cafe in Ravet. Come for coffee in the morning, and again when the lights come on.</p><div class="go"><a class="btn" href="#menu">See the menu</a><a class="btn alt" href="https://maps.app.goo.gl/mAvRkYqPvBm2Vtxe8">Get directions</a></div></section>
 <section id="garden"><div><h2>Garden</h2><p>We open at eight. Order something warm, find a seat by the bamboo and let the morning take its time.</p></div></section>
 <section id="gather"><div><h2>Gather</h2><p>Bring the family, the team or the friends who always run late. There is room for one more chair.</p></div></section>
 <section id="evening"><div><h2>Glow</h2><p>At six the doors open again, the lights come on and the owl wakes up. We are here until eleven.</p></div></section></div>
@@ -147,7 +145,7 @@ footer{padding-bottom:96px}}
 <section class="visit dark" id="visit"><h2>Follow the owl</h2><div class="three"><div><h3>Open every day</h3><p class="time">8 am to 4 pm</p><p class="time">6 pm to 11 pm</p><p class="now" id="open"></p></div><div><h3>Find us</h3><p>Ravet Highstreet, opposite Yashada Windsong, Ravet, Pimpri-Chinchwad, Maharashtra 412101</p><p><a class="btn" href="https://maps.app.goo.gl/mAvRkYqPvBm2Vtxe8">Get directions</a></p></div><div><h3>Say hello</h3><p><a href="tel:+917047072727">+91 70470 72727</a></p><p><a href="mailto:soulgrovecafe@gmail.com">soulgrovecafe@gmail.com</a></p><p class="go"><a class="btn alt" href="https://www.instagram.com/soulgrovecafe">Instagram</a><a class="btn alt" href="https://www.facebook.com/profile.php?id=61595908943742">Facebook</a></p><p>Dine-in, kerbside pickup and delivery</p></div></div>
 <div class="sign" aria-hidden="true"><svg viewBox="0 0 1600 190" id="w2"></svg><div class="sc">Soul Grove</div></div>
 <p class="love">Made with love ❤️, rooted in nature <svg viewBox="-50 -165 100 170" aria-hidden="true"><use href="#lf" fill="#8ccf4d"/></svg></p>
-<footer><span>Garden, gather, glow</span><button id="pause" type="button">Pause the breeze</button><a href="#home">Back to the morning</a></footer></section>
+<footer><span>Garden, gather, glow</span><a href="#home">Back to the morning</a></footer></section>
 <nav class="dock" aria-label="Quick links"><a href="#menu">Menu</a><a href="https://maps.app.goo.gl/mAvRkYqPvBm2Vtxe8">Directions</a></nav>
 <script>{
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -178,10 +176,6 @@ $('near').innerHTML=el('bird day',0,small?46:15,135,17,6,parrot)+el('bird day',0
 for(const[q,cs]of[['.menu',['#dbeeb0','#d2e8a0','#f0eab2']],['.visit',['#123f29','#0f4a2c','#1a5434']]]){const b=document.createElement('div');b.className='drift';b.setAttribute('aria-hidden','true');b.innerHTML=`<div class="air">${fall(small?8:14,cs,26,48)}</div>`;document.querySelector(q).prepend(b)}
 // Rest whatever is off the screen
 const doze=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('rest',!e.isIntersecting)));document.querySelectorAll('.day,.drift').forEach(e=>doze.observe(e));
-let saved=null;try{saved=localStorage.getItem('breeze')}catch{}
-const breeze=(on,keep)=>{if(on)document.documentElement.classList.add('move');document.body.classList.toggle('still',!on);$('pause').textContent=on?'Pause the breeze':'Start the breeze';if(keep)try{localStorage.setItem('breeze',on?1:0)}catch{}};
-if(!still)document.documentElement.classList.add('move');breeze(saved?saved==='1':!still);
-$('pause').addEventListener('click',()=>breeze(document.body.classList.contains('still'),true));$('wake').addEventListener('click',()=>breeze(true,true));
 // A string of bulbs from x0 to x1
 const wire=(x0,x1,y0,y1,d,n,r)=>`<path d="M${x0} ${y0}Q${(x0+x1)/2} ${(y0+y1)/2+2*d} ${x1} ${y1}" fill="none" stroke="#06231a" stroke-width="3"/>`+many(n,i=>{const t=(i+.5)/n,x=x0+t*(x1-x0),y=y0+(y1-y0)*t+4*d*t*(1-t);return`<circle class="lit" cx="${x}" cy="${y+r*1.9}" r="${r*4.4}" fill="url(#gl)"/><path d="M${x-r*.45} ${y}h${r*.9}v${r}h${-r*.9}z" fill="#06231a"/><circle cx="${x}" cy="${y+r*1.9}" r="${r}" fill="#fffbe6" opacity=".75"/><circle class="lit" cx="${x}" cy="${y+r*1.9}" r="${r}" fill="#ffef9f"/>`});
 $('wire').innerHTML=wire(-700,820,60,150,60,17,11)+wire(820,2300,150,40,50,16,11);
@@ -218,7 +212,7 @@ function size(){
 let tick=0;const ask=()=>{tick||(tick=requestAnimationFrame(()=>{tick=0;draw()}))};
 addEventListener('scroll',ask,{passive:true});const ro=new ResizeObserver(size);ro.observe($('back'));size();
 // It blinks now and then
-if(!still)setInterval(()=>{const l=$('lid');if(l.style.display==='none'){l.style.display='';setTimeout(()=>draw(true),150)}},4300);
+setInterval(()=>{const l=$('lid');if(l.style.display==='none'){l.style.display='';setTimeout(()=>draw(true),150)}},4300);
 // Tap the owl to wake it early
 $('owlbtn').addEventListener('click',()=>{awake=!awake;draw(true)});
 // Its eyes follow the pointer
