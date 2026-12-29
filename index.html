@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Vollkorn:wght@600;700&family=Vollkorn+SC:wght@700&display=swap">
 <style>
 :root{--ink:#0b2f1b;--deep:#08281a;--pale:#eaf6cc;--gold:#ffe27a;--lime:#a6e01f;--vh:min(100svh,1100px);--gut:max(5vw,18px,calc(50vw - 660px));
---st:#9fdccb;--sb:#f7f6cf;--tr:#8ccf83;--h1:#a9dba0;--h2:#6fc16a;--h3:#3a9b4c;--gr:#237a40;--la:#35a047;--lb:#8ccf4d;--lc:#1c6a3a;--bk:#7a4d28;--bl:#a06d3f}
+--st:#9fdccb;--sb:#f7f6cf;--tr:#8ccf83;--cl:#fbfff2;--h1:#a9dba0;--h2:#6fc16a;--h3:#3a9b4c;--gr:#237a40;--la:#35a047;--lb:#8ccf4d;--lc:#1c6a3a;--bk:#7a4d28;--bl:#a06d3f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;color-scheme:light;background:var(--deep);color:var(--ink);font:18px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
@@ -29,7 +29,7 @@ header nav{display:flex;gap:26px}header nav:last-child{justify-content:flex-end}
 header a{text-decoration:none;font-weight:600;font-size:17px;min-height:48px;display:flex;align-items:center;gap:10px}header nav a:hover{color:var(--gold)}
 header .sc{font-size:23px;font-weight:700}header svg{width:46px;height:46px}
 /* the garden, morning to night */
-.day{position:relative}
+.day{position:relative;overflow-x:clip}
 .layer{position:absolute;inset:0;pointer-events:none}.layer svg{position:sticky;top:0;display:block;width:100%;height:var(--vh)}
 .front{z-index:2}
 .txt{position:relative;z-index:1;transition:color .4s}.night .txt{color:#f9fde9}
@@ -39,9 +39,31 @@ h1{font-size:clamp(66px,9.8vw,156px);line-height:.84;letter-spacing:-.02em}
 .go{display:flex;flex-wrap:wrap;gap:12px}
 .txt h2{font-size:clamp(56px,8vw,124px);letter-spacing:-.015em}
 .txt section+section p{font-size:clamp(19px,1.7vw,24px);max-width:30ch;margin-top:20px}
-.fly{animation:fly 7s ease-in-out infinite alternate}
-@keyframes fly{to{transform:translate(60px,-70px)}}
-.steam{animation:st 3s ease-in-out infinite alternate}@keyframes st{to{transform:translateY(-8px)}}
+/* living garden: everything that moves is a small element of its own, moved only by transform, so phones stay smooth */
+.air{position:sticky;top:0;height:var(--vh);overflow:hidden}
+.air>*{position:absolute;left:0;top:0;will-change:transform}
+.air svg{position:static;display:block;height:auto;width:100%}
+.cloud{animation:cross linear infinite}.cloud path{fill:var(--cl)}
+.bird{animation:cross linear infinite}.bird.back{animation-name:crossb}.bird>div{animation:bob 3.2s ease-in-out infinite alternate}
+.wing{transform-box:fill-box;transform-origin:50% 100%;animation:flap .34s ease-in-out infinite alternate}.wing.lo{transform-origin:50% 0}
+.leaf{animation:fall linear infinite}.leaf>div{animation:sway 3.4s ease-in-out infinite alternate}.leaf path{fill:var(--c)}
+.fluty{animation:roam 17s ease-in-out infinite alternate}.fluty svg{animation:flut .22s ease-in-out infinite alternate}
+.fly{width:26px;height:26px;border-radius:50%;background:radial-gradient(#fff3a8 12%,#ffe88a88 30%,#ffe88a00 70%);animation:glow 6s ease-in-out infinite alternate}
+@keyframes cross{from{transform:translate3d(-30vw,0,0)}to{transform:translate3d(115vw,0,0)}}
+@keyframes crossb{from{transform:translate3d(115vw,0,0) scaleX(-1)}to{transform:translate3d(-30vw,0,0) scaleX(-1)}}
+@keyframes bob{from{transform:translateY(-14px) rotate(-3deg)}to{transform:translateY(16px) rotate(4deg)}}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
+@keyframes fall{from{transform:translate3d(0,-12vh,0)}to{transform:translate3d(-16vw,112vh,0)}}
+@keyframes sway{from{transform:translateX(-34px) rotate(-50deg)}to{transform:translateX(34px) rotate(70deg)}}
+@keyframes roam{0%{transform:translate3d(0,0,0)}30%{transform:translate3d(16vw,-9vh,0)}60%{transform:translate3d(7vw,-3vh,0)}100%{transform:translate3d(27vw,-13vh,0)}}
+@keyframes flut{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+@keyframes glow{from{transform:translate3d(0,0,0) scale(.7)}to{transform:translate3d(60px,-80px,0) scale(1.25)}}
+.layer .wind{overflow:visible;transform-origin:50% 100%;will-change:transform;animation:wind 5.5s ease-in-out infinite alternate}.layer .wind.b{animation-duration:4.2s;animation-delay:-2s}.layer #can{transform-origin:100% 0;animation:hang 6.5s ease-in-out infinite alternate}
+@keyframes wind{from{transform:skewX(-1.6deg)}to{transform:skewX(2.2deg)}}
+@keyframes hang{from{transform:rotate(-.7deg)}to{transform:rotate(1deg)}}
+.drift{position:absolute;inset:0;pointer-events:none}.menu>:not(.drift),.visit>:not(.drift){position:relative}
+.rest *,.still *{animation-play-state:paused!important}
+#pause{font:inherit;color:inherit;background:none;border:0;padding:0 0 1px;text-decoration:underline;cursor:pointer;min-height:44px}footer a{min-height:44px;display:flex;align-items:center}footer span{align-self:center}
 .txt{pointer-events:none}.txt section>*{pointer-events:auto}#owlbtn{pointer-events:auto;cursor:pointer}
 /* facts */
 .facts{position:relative;z-index:3;background:var(--gold);padding:clamp(28px,3.4vw,48px) var(--gut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
@@ -84,32 +106,36 @@ header{grid-template-columns:1fr;width:max-content;padding:2px 22px 2px 14px}hea
 footer{padding-bottom:96px}}
 @media(max-width:560px){.cat ul{columns:1}}
 @media(max-width:480px){.txt .alt{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fly,.steam{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.air,#pause{display:none!important}}
 </style></head><body>
 <div class="bar"><header><nav aria-label="Main"><a href="#garden">The garden</a><a href="#evening">Evenings</a></nav><a class="sc" href="#home"><svg viewBox="0 0 470 460" aria-hidden="true"><use href="#owl"/></svg>Soul Grove</a><nav aria-label="Menu and visit"><a href="#menu">Menu</a><a href="#visit">Visit</a></nav></header></div>
 <main><div class="day" id="home">
+<div class="layer"><svg id="heaven" preserveAspectRatio="none" viewBox="0 0 1600 900" aria-hidden="true"><rect x="-800" width="3200" height="900" fill="url(#sky)"/><g id="stars" fill="#fff"></g>
+<g id="sun"><circle r="170" fill="#fff" opacity=".22"/><circle r="112" fill="#fff" opacity=".28"/><circle r="70" fill="#ffd84f"/></g>
+<g id="moon"><circle r="130" fill="#fff" opacity=".07"/><circle r="52" fill="#fff6d0"/><g fill="#eadfae"><circle cx="-16" cy="-12" r="11"/><circle cx="18" cy="14" r="8"/><circle cx="10" cy="-24" r="5"/></g></g>
+</svg></div>
+<div class="layer"><div class="air" id="far"></div></div>
 <div class="layer"><svg id="back" preserveAspectRatio="none" viewBox="0 0 1600 900" role="img" aria-label="An illustrated garden cafe with the Soul Grove owl on a branch. As you scroll, morning turns to night, the lights come on and the owl wakes.">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop style="stop-color:var(--st)"/><stop offset=".85" style="stop-color:var(--sb)"/></linearGradient><radialGradient id="gl"><stop stop-color="#ffe88a" stop-opacity=".8"/><stop offset="1" stop-color="#ffe88a" stop-opacity="0"/></radialGradient>
 <g id="lf"><path d="M0 0C-46-40-40-110 0-160 40-110 46-40 0 0"/><path d="M0 0C46-40 40-110 0-160z" fill="#000" opacity=".16"/><path d="M0 0V-136M0-40l-20-20M0-40l20-20M0-76l-20-20M0-76l20-20" stroke="#fff" stroke-opacity=".28" stroke-width="3" fill="none"/></g>
 <g id="half"><path d="M95 35Q112 68 160 84 232 104 218 165 206 132 166 118 100 100 95 35" fill="#f3e27c"/><path d="M113 104Q100 150 150 184 226 222 230 328" fill="none" stroke="#f4fbf6" stroke-width="19"/><path d="M100 198Q92 294 210 312 194 220 100 198z" fill="none" stroke="#f4fbf6" stroke-width="16" stroke-linejoin="round"/><path d="M8 158Q82 170 88 250 8 236 8 158" fill="#a6e01f"/><path d="M10 160Q56 196 86 246" stroke="#0b2f1b" stroke-width="5" fill="none"/></g>
 <g id="owl"><path d="M235 52C140 40 84 110 92 200S150 330 235 340 370 290 378 200 330 40 235 52" fill="#0b2f1b"/><circle cx="177" cy="138" r="30" fill="#a6e01f"/><circle cx="293" cy="138" r="30" fill="#a6e01f"/><g class="pup" fill="#0b2f1b"><circle cx="181" cy="137" r="11"/><circle cx="289" cy="137" r="11"/></g><path d="M148 72Q236 28 325 72 262 92 235 142 208 92 148 72" fill="#8fdc72"/><use href="#half"/><use href="#half" transform="matrix(-1 0 0 1 470 0)"/><path d="M372 62Q338 40 371 0 394 38 372 62" fill="#f3e27c"/><path d="M235 154l20 26-20 38-20-38z" fill="#fff3c9"/><path d="M110 306Q222 296 308 432 226 344 110 306" fill="#ffc928"/><g fill="#35c04a"><path d="M140 328Q56 322 60 418 146 404 140 328M160 348Q104 398 166 452 214 396 160 348M162 344Q196 400 246 388 226 330 162 344M308 308Q250 316 266 364 318 356 308 308"/></g></g>
 <g id="eyes" fill="none" stroke="#1c7a3a" stroke-width="3.4"><circle cx="18" cy="15" r="8.5"/><circle cx="42" cy="15" r="8.5"/><path d="M4 3Q16 2 30 15 44 2 56 3" stroke-linecap="round"/><g fill="#1c7a3a" stroke="none"><circle cx="18" cy="15" r="3"/><circle cx="42" cy="15" r="3"/></g></g><g id="lids"><path d="M145 134Q177 100 211 134A33 33 0 0 1 145 142z" fill="#5fae4c"/><path d="M259 134Q293 100 325 134A33 33 0 0 1 259 142z" fill="#5fae4c"/><path d="M148 146Q177 174 206 146M264 146Q293 174 322 146" fill="none" stroke="#0b2f1b" stroke-width="7" stroke-linecap="round"/></g></defs>
-<rect x="-800" width="3200" height="900" fill="url(#sky)"/><g id="stars" fill="#fff"></g>
-<g id="sun"><circle r="170" fill="#fff" opacity=".22"/><circle r="112" fill="#fff" opacity=".28"/><circle r="70" fill="#ffd84f"/></g>
-<g id="moon"><circle r="130" fill="#fff" opacity=".07"/><circle r="52" fill="#fff6d0"/><g fill="#eadfae"><circle cx="-16" cy="-12" r="11"/><circle cx="18" cy="14" r="8"/><circle cx="10" cy="-24" r="5"/></g></g>
 <path id="p1" d="M-800 640Q-560 470-300 590T140 520 560 590 960 470 1380 590 1800 500 2400 620V1000H-800z" fill="var(--h1)"/>
 <g id="p2"><g id="trees"></g><path d="M-800 700Q-420 580-60 680T700 640 1300 690 2400 640V1000H-800z" fill="var(--h2)"/></g>
 <g id="p3"><path d="M-800 780Q-300 690 240 770T1100 740 2400 780V1000H-800z" fill="var(--h3)"/><g id="hedge"></g></g>
 <path d="M-800 850Q400 800 2400 850V1000H-800z" fill="var(--gr)"/>
 <g id="table"><ellipse cx="282" cy="388" rx="190" ry="15" fill="#06231a" opacity=".45"/><g stroke="#08281a" stroke-width="8" fill="none" stroke-linecap="round"><path d="M140 232l12 78h62M152 310l-10 76M212 310l8 76M424 232l-12 78h-62M412 310l10 76M352 310l-8 76"/></g><path d="M190 276h184v13H190z" fill="#fffaf0"/><path d="M277 288h10v88h-10zM246 376h72v10h-72z" fill="#e9ddb8"/><path d="M212 250h36v10a16 16 0 0 1-16 16h-4a16 16 0 0 1-16-16zM316 250h36v10a16 16 0 0 1-16 16h-4a16 16 0 0 1-16-16z" fill="#d94f70"/><path class="steam" d="M224 242q-7-8 0-16M236 242q-7-8 0-16M328 242q-7-8 0-16M340 242q-7-8 0-16" stroke="#fffaf0" stroke-width="4" fill="none" stroke-linecap="round"/><circle class="lit" cx="282" cy="246" r="90" fill="url(#gl)"/><path d="M270 250h24v26h-24z" fill="#fff" opacity=".75"/><path class="lit" d="M282 252q-8 10 0 18 8-8 0-18" fill="#ffb52e"/></g>
-<g id="perch"><path d="M1100-420Q900-60 840 320 800 620 850 900H1200V-420z" fill="var(--bk)"/><path d="M1100-420Q900-60 840 320 800 620 850 900h40Q850 600 890 320 940-40 1130-420z" fill="var(--bl)"/><path d="M900 300Q500 470-170 400q-20-2-20 10 300 90 640 30 260-40 430-20z" fill="var(--bk)"/><path d="M900 300Q500 470-170 400-20 440 300 424 640 400 900 310z" fill="var(--bl)"/><g id="canopy"></g><g id="owlbtn"><circle class="lit" cx="235" cy="200" r="330" fill="url(#gl)" style="--o:.45"/><use href="#owl"/><use href="#lids" id="lid"/></g></g>
-<g id="wire"></g><g id="flies"></g></svg></div>
+<g id="perch"><path d="M1100-420Q900-60 840 320 800 620 850 900H1200V-420z" fill="var(--bk)"/><path d="M1100-420Q900-60 840 320 800 620 850 900h40Q850 600 890 320 940-40 1130-420z" fill="var(--bl)"/><path d="M900 300Q500 470-170 400q-20-2-20 10 300 90 640 30 260-40 430-20z" fill="var(--bk)"/><path d="M900 300Q500 470-170 400-20 440 300 424 640 400 900 310z" fill="var(--bl)"/><g id="owlbtn"><circle class="lit" cx="235" cy="200" r="330" fill="url(#gl)" style="--o:.45"/><use href="#owl"/><use href="#lids" id="lid"/></g></g>
+<g id="wire"></g></svg></div>
+<div class="layer"><svg id="can" class="wind" preserveAspectRatio="none" viewBox="0 0 1600 900" aria-hidden="true"><g id="canp"><g id="canopy"></g></g></svg></div>
+<div class="layer"><div class="air" id="near"></div></div>
 <div class="txt">
 <section><h1 class="sc">Soul<br>Grove</h1><p>A garden cafe in Ravet. Come for coffee in the morning, and again when the lights come on.</p><div class="go"><a class="btn" href="#menu">See the menu</a><a class="btn alt" href="https://maps.app.goo.gl/mAvRkYqPvBm2Vtxe8">Get directions</a></div></section>
 <section id="garden"><div><h2>Garden</h2><p>We open at eight. Order something warm, find a seat by the bamboo and let the morning take its time.</p></div></section>
 <section id="gather"><div><h2>Gather</h2><p>Bring the family, the team or the friends who always run late. There is room for one more chair.</p></div></section>
 <section id="evening"><div><h2>Glow</h2><p>At six the doors open again, the lights come on and the owl wakes up. We are here until eleven.</p></div></section></div>
-<div class="layer front"><svg id="fore" preserveAspectRatio="none" viewBox="0 0 1600 900" aria-hidden="true"><g id="fl"></g></svg></div></div>
+<div class="layer front"><svg id="fore" class="wind" preserveAspectRatio="none" viewBox="0 0 1600 900" aria-hidden="true"><g id="fl"></g></svg></div><div class="layer front"><svg id="fore2" class="wind b" preserveAspectRatio="none" viewBox="0 0 1600 900" aria-hidden="true"><g id="fl2"></g></svg></div></div>
 
 <section class="facts" aria-label="About the cafe"><p>First time in PCMC</p><p>5,000 sq ft cafe</p><p>Open at night</p></section>
 <section class="menu" id="menu"><div class="mhead"><h2>On the table</h2><p><svg viewBox="0 0 60 26" aria-hidden="true"><use href="#eyes"/></svg> marks an owl pick</p></div><nav class="chips" id="chips" aria-label="Menu sections"></nav>
@@ -117,7 +143,7 @@ footer{padding-bottom:96px}}
 </main>
 <section class="visit dark" id="visit"><h2>Follow the owl</h2><div class="three"><div><h3>Open every day</h3><p class="time">8 am to 4 pm</p><p class="time">6 pm to 11 pm</p><p class="now" id="open"></p></div><div><h3>Find us</h3><p>Ravet Highstreet, opposite Yashada Windsong, Ravet, Pimpri-Chinchwad, Maharashtra 412101</p><p><a class="btn" href="https://maps.app.goo.gl/mAvRkYqPvBm2Vtxe8">Get directions</a></p></div><div><h3>Say hello</h3><p><a href="tel:+917047072727">+91 70470 72727</a></p><p><a href="mailto:soulgrovecafe@gmail.com">soulgrovecafe@gmail.com</a></p><p class="go"><a class="btn alt" href="https://www.instagram.com/soulgrovecafe">Instagram</a><a class="btn alt" href="https://www.facebook.com/profile.php?id=61595908943742">Facebook</a></p><p>Dine-in, kerbside pickup and delivery</p></div></div>
 <div class="sign" aria-hidden="true"><svg viewBox="0 0 1600 190" id="w2"></svg><div class="sc">Soul Grove</div></div>
-<footer><span>Garden, gather, glow</span><a href="#home">Back to the morning</a></footer></section>
+<footer><span>Garden, gather, glow</span><button id="pause" type="button">Pause the breeze</button><a href="#home">Back to the morning</a></footer></section>
 <nav class="dock" aria-label="Quick links"><a href="#menu">Menu</a><a href="https://maps.app.goo.gl/mAvRkYqPvBm2Vtxe8">Directions</a></nav>
 <script>{
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -128,43 +154,64 @@ $('stars').innerHTML=many(70,()=>`<circle cx="${R(-300,1900)|0}" cy="${R(0,480)|
 $('trees').innerHTML=many(16,i=>{const x=-420+i*150+R(-40,40),y=R(610,650),s=R(.7,1.25);return`<g transform="translate(${x|0} ${y|0}) scale(${s.toFixed(2)})"><path d="M-5 0h10v60h-10z" fill="var(--h2)"/><path d="M0-130C-60-110-66-20-40 14Q0 34 40 14C66-20 60-110 0-130" fill="var(--tr)"/><path d="M0-130C60-110 66-20 40 14Q20 26 0 28 34-40 0-130" opacity=".1"/></g>`});
 $('hedge').innerHTML=many(30,i=>L(-420+i*78+R(-20,20),815,R(-26,26),R(.35,.62),C[i%3]))+many(26,i=>`<circle cx="${-400+i*90+R(-30,30)|0}" cy="${R(745,800)|0}" r="${R(6,10)|0}" fill="${i%3?'#ffe27a':'#d94f70'}"/>`);
 $('canopy').innerHTML=many(46,i=>{const x=R(380,1500);return L(x,R(-330,-70)-(x<640?90:0),R(120,240),R(.8,1.4),C[i%3])})+L(60,418,150,.55,'la')+L(-60,412,205,.6,'lb')+L(620,392,165,.7,'la')+L(700,372,200,.6,'lb')+L(-150,406,250,.5,'la');
-$('fl').innerHTML=many(44,i=>L(-640+i*66+R(-20,20),R(930,1000),R(-34,34),R(.8,1.55),C[(i*2+(i>>2))%3]));
+const blades=o=>many(22,i=>L(-640+i*132+o+R(-20,20),R(930,1000),R(-34,34),R(.8,1.55),C[(i*2+(i>>2)+(o?1:0))%3]));$('fl').innerHTML=blades(0);$('fl2').innerHTML=blades(66);
 $('fol').innerHTML=many(9,i=>`<use href="#lf" fill="${['#35a047','#8ccf4d','#0f4a2a'][i%3]}" transform="translate(${i*62} 190) rotate(${(i-4)*-7}) scale(${(.6+(i%2)*.25+Math.abs(i-4)*.06).toFixed(2)})"/>`);
-$('flies').innerHTML=many(16,i=>`<g class="fly" style="animation-delay:-${i*.9}s;animation-duration:${5+i%5}s"><circle class="lit" cx="${R(0,1600)|0}" cy="${R(520,850)|0}" r="${R(14,22)|0}" fill="url(#gl)"/></g>`);
+// The living garden
+const small=innerWidth<=860,W0=small?.72:1,el=(cls,x,y,w,dur,delay,html,css='')=>`<div class="${cls}" style="left:${x}vw;top:${y}%;width:${(w*W0)|0}px;animation-duration:${dur}s;animation-delay:-${delay}s;${css}">${html}</div>`,
+cloud='<svg viewBox="0 0 200 80"><path d="M30 70a24 24 0 0 1 2-48 34 34 0 0 1 60-10 30 30 0 0 1 48 14 23 23 0 0 1 28 44z"/></svg>',
+// A rose-ringed parakeet, a common sight in Pune
+parrot='<div><svg viewBox="0 0 150 90"><path class="wing" d="M62 46Q58 8 92 2 98 24 88 48z" fill="#1c7a3a" style="animation-delay:-.12s"/><path d="M60 54Q30 58 2 72 28 48 62 42z" fill="#2f9a4a"/><path d="M52 50Q74 32 104 36 118 28 130 38 128 54 108 58 78 68 52 50" fill="#6cc93a"/><path d="M129 37q12 0 9 14-8 0-11-6z" fill="#d9372b"/><circle cx="122" cy="40" r="3" fill="#0b2f1b"/><path d="M110 34q-5 10 1 23" stroke="#d94f70" stroke-width="3.5" fill="none"/><path class="wing" d="M66 48Q50 14 78 0 98 22 96 48z" fill="#35a047"/></svg></div>',
+// A small flock far away
+gull=(x,y,k,n)=>`<g transform="translate(${x} ${y}) scale(${k})"><path class="wing" style="animation-duration:.5s;animation-delay:-${n}s" d="M0 14Q10-4 24 12 38-4 48 14 36 6 24 18 12 6 0 14" fill="#17462c"/></g>`,
+flock=`<div><svg viewBox="0 0 220 110">${gull(120,30,1,0)+gull(74,14,.8,.2)+gull(70,56,.85,.33)+gull(24,4,.7,.1)+gull(18,78,.75,.41)}</svg></div>`,
+wingleaf='<div><svg viewBox="-50 -165 100 170"><path d="M0 0C-46-40-40-110 0-160 40-110 46-40 0 0"/><path d="M0 0V-136" stroke="#fff" stroke-opacity=".35" stroke-width="5" style="fill:none"/></svg></div>',
+flutter=c=>`<svg viewBox="0 0 60 50"><path d="M30 24Q8-6 2 12 0 26 28 28 10 32 12 42 20 50 30 28 40 50 48 42 50 32 32 28 60 26 58 12 52-6 30 24" fill="${c}"/><path d="M30 16v22" stroke="#0b2f1b" stroke-width="4" stroke-linecap="round"/></svg>`,
+fall=(n,cs,a,b)=>many(n,i=>{const t=R(13,22);return el('leaf',(i+R(.2,.9))*(116/n),0,R(a,b),t.toFixed(1),R(0,t).toFixed(1),wingleaf,`--c:${cs[i%cs.length]}`)});
+$('far').innerHTML=el('cloud',0,14,250,95,20,cloud)+el('cloud',0,27,170,130,90,cloud)+el('cloud',0,8,200,115,65,cloud)+el('bird day',0,20,170,34,9,flock)+(small?'':el('bird back day',0,36,120,46,30,flock));
+$('near').innerHTML=el('bird day',0,small?46:15,135,17,6,parrot)+el('bird day',0,small?51:23,100,17,5,parrot)+el('bird back day',0,small?49:47,112,25,17,parrot)+fall(small?8:14,['var(--la)','var(--lb)','#ffd95a'],15,27)
++[['#ffd95a',12,74],['#d94f70',48,80],['#fffaf0',66,70]].slice(0,small?2:3).map(([c,x,y],i)=>el('fluty day',x,y,46,15+i*4,i*5,flutter(c))).join('')
++many(small?9:18,i=>`<div class="fly lit" style="left:${R(2,95)|0}%;top:${R(48,92)|0}%;animation-duration:${4+i%5}s;animation-delay:-${i}s"></div>`);
+for(const[q,cs]of[['.menu',['#dbeeb0','#d2e8a0','#f0eab2']],['.visit',['#123f29','#0f4a2c','#1a5434']]]){const b=document.createElement('div');b.className='drift';b.setAttribute('aria-hidden','true');b.innerHTML=`<div class="air">${fall(small?8:14,cs,26,48)}</div>`;document.querySelector(q).prepend(b)}
+// Rest whatever is off the screen
+const doze=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('rest',!e.isIntersecting)));document.querySelectorAll('.day,.drift').forEach(e=>doze.observe(e));
+$('pause').addEventListener('click',e=>{e.target.textContent=document.body.classList.toggle('still')?'Start the breeze':'Pause the breeze'});
 // A string of bulbs from x0 to x1
 const wire=(x0,x1,y0,y1,d,n,r)=>`<path d="M${x0} ${y0}Q${(x0+x1)/2} ${(y0+y1)/2+2*d} ${x1} ${y1}" fill="none" stroke="#06231a" stroke-width="3"/>`+many(n,i=>{const t=(i+.5)/n,x=x0+t*(x1-x0),y=y0+(y1-y0)*t+4*d*t*(1-t);return`<circle class="lit" cx="${x}" cy="${y+r*1.9}" r="${r*4.4}" fill="url(#gl)"/><path d="M${x-r*.45} ${y}h${r*.9}v${r}h${-r*.9}z" fill="#06231a"/><circle cx="${x}" cy="${y+r*1.9}" r="${r}" fill="#fffbe6" opacity=".75"/><circle class="lit" cx="${x}" cy="${y+r*1.9}" r="${r}" fill="#ffef9f"/>`});
 $('wire').innerHTML=wire(-700,820,60,150,60,17,11)+wire(820,2300,150,40,50,16,11);
 $('w2').innerHTML=wire(-30,1630,10,10,40,15,12);
 // Colours at morning, golden hour and night
-const K={tr:['#8ccf83','#cfa04c','#10402c'],st:['#9fdccb','#f39a63','#04180f'],sb:['#f7f6cf','#ffdf86','#17533a'],h1:['#a9dba0','#e6a656','#124a33'],h2:['#6fc16a','#b0983d','#0e3d29'],h3:['#3a9b4c','#64822f','#0b3322'],gr:['#237a40','#3a662b','#08281a'],la:['#35a047','#5a8f31','#176a3e'],lb:['#8ccf4d','#c4b83f','#35883f'],lc:['#1c6a3a','#33602c','#0c432a'],bk:['#7a4d28','#6f4122','#3b2a1a'],bl:['#a06d3f','#a8652f','#5a4024']},
+const K={cl:['#fbfff2','#ffd9a8','#1d4a35'],tr:['#8ccf83','#cfa04c','#10402c'],st:['#9fdccb','#f39a63','#04180f'],sb:['#f7f6cf','#ffdf86','#17533a'],h1:['#a9dba0','#e6a656','#124a33'],h2:['#6fc16a','#b0983d','#0e3d29'],h3:['#3a9b4c','#64822f','#0b3322'],gr:['#237a40','#3a662b','#08281a'],la:['#35a047','#5a8f31','#176a3e'],lb:['#8ccf4d','#c4b83f','#35883f'],lc:['#1c6a3a','#33602c','#0c432a'],bk:['#7a4d28','#6f4122','#3b2a1a'],bl:['#a06d3f','#a8652f','#5a4024']},
 hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),KK=Object.entries(K).map(([k,v])=>[k,v.map(hx)]),
 sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
-const day=document.querySelector('.day'),lits=[...document.querySelectorAll('.day .lit')],root=document.documentElement;
+const day=document.querySelector('.day'),lits=[...document.querySelectorAll('.day .lit')],root=document.documentElement,days=document.querySelectorAll('.day .day');
 let W=1600,cx=800,narrow=false,last=-1;
 const set=(id,x,y,s=1)=>$(id).setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})`);
+const both=(...a)=>{set('perch',...a);set('canp',...a)};
 function draw(force){
  const b=$('back'),h=b.clientHeight,box=day.getBoundingClientRect(),p=Math.min(1,Math.max(0,-box.top/(box.height-h)));
  if(!force&&Math.abs(p-last)<.0004)return;last=p;
  const t=sm(.36,.62,p)+sm(.7,.88,p),i=t<1?0:1,u=t-i,on=sm(.76,.94,p);
- for(const[k,v]of KK)root.style.setProperty('--'+k,`rgb(${[0,1,2].map(j=>Math.round(mix(v[i][j],v[i+1][j],u)))})`);
+ for(const[k,v]of KK)day.style.setProperty('--'+k,`rgb(${[0,1,2].map(j=>Math.round(mix(v[i][j],v[i+1][j],u)))})`);
  document.body.classList.toggle('night',t>1.45);
  const q=still?0:p;
  set('sun',cx+(narrow?Math.min(W*.3,170):-20),mix(narrow?390:200,800,sm(.05,.8,p)));set('moon',cx+(narrow?Math.min(W*.3,170):-40),mix(960,narrow?390:290,sm(.72,1,p)));
- set('p1',0,-q*20);set('p2',0,-q*38);set('p3',0,-q*30);set('fl',0,(narrow?30:75)-q*60);
- $('stars').setAttribute('opacity',on);
+ set('p1',0,-q*20);set('p2',0,-q*38);set('p3',0,-q*30);for(const f of['fl','fl2'])set(f,0,(narrow?30:75)-q*60);
+ $('stars').setAttribute('opacity',on);days.forEach(e=>e.style.opacity=1-on);
  lits.forEach((e,n)=>{const f=sm(.72+(n%17)*.008,.78+(n%17)*.008,p);e.style.opacity=f*(e.style.getPropertyValue('--o')||1)});
  $('lid').style.display=on>.45||awake?'none':'';
 }
 let awake=false;
 function size(){
  const b=$('back'),r=b.clientWidth/b.clientHeight,w=900*r;narrow=b.clientWidth<=860;cx=800;W=w;
- for(const s of[b,$('fore')])s.setAttribute('viewBox',`${800-w/2} 0 ${w} 900`);
- if(narrow){const k=Math.min(.8,w/640);set('perch',800-235*k,800-440*k,k);set('canopy',220,-120)}
- else{const k=Math.min(.98,w/1640);set('perch',800+w*.21-235*k,235+(1-k)*240,k);set('table',800-w*.03-225,530,.8);set('canopy',0,0)}
+ for(const s of[b,$('heaven'),$('can'),$('fore'),$('fore2')])s.setAttribute('viewBox',`${800-w/2} 0 ${w} 900`);
+ if(narrow){const k=Math.min(.8,w/640);both(800-235*k,800-440*k,k);set('canopy',220,-120)}
+ else{const k=Math.min(.98,w/1640);both(800+w*.21-235*k,235+(1-k)*240,k);set('table',800-w*.03-225,530,.8);set('canopy',0,0)}
  $('table').style.display=narrow?'none':'';set('wire',0,narrow?-72:-34);
  draw(true)}
 let tick=0;const ask=()=>{tick||(tick=requestAnimationFrame(()=>{tick=0;draw()}))};
 addEventListener('scroll',ask,{passive:true});const ro=new ResizeObserver(size);ro.observe($('back'));size();
+// It blinks now and then
+if(!still)setInterval(()=>{const l=$('lid');if(l.style.display==='none'){l.style.display='';setTimeout(()=>draw(true),150)}},4300);
 // Tap the owl to wake it early
 $('owlbtn').addEventListener('click',()=>{awake=!awake;draw(true)});
 // Its eyes follow the pointer
